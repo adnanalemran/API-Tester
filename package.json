@@ -4,12 +4,12 @@
   "description": "A modern API testing tool built with Electron",
   "main": "main.js",
   "scripts": {
-    "build": "webpack --mode production",
-    "build-dev": "webpack --mode development",
-    "build-css": "tailwindcss -i ./src/input.css -o ./dist/styles.css",
-    "build-css-watch": "tailwindcss -i ./src/input.css -o ./dist/styles.css --watch",
-    "start": "npm run build-dev && npm run build-css && electron .",
-    "dev": "concurrently \"npm run build-css-watch\" \"webpack --mode development --watch\" \"wait-on dist/index.html && electron .\"",
+    "build": "node init && webpack --mode production",
+    "build-dev": "node init && webpack --mode development",
+    "build-css": "node init && tailwindcss -i ./src/input.css -o ./dist/styles.css",
+    "build-css-watch": "node init && tailwindcss -i ./src/input.css -o ./dist/styles.css --watch",
+    "start": "node init && npm run build-dev && npm run build-css && electron .",
+    "dev": "node init && concurrently \"npm run build-css-watch\" \"webpack --mode development --watch\" \"wait-on dist/index.html && electron .\"",
     "electron": "electron .",
     "dist": "npm run build && npm run build-css && electron-packager . \"API Tester\" --platform=win32 --arch=x64 --out=release --overwrite --asar"
   },
